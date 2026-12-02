@@ -2,6 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:base",
+    "group:allNonMajor",
     ":disableDependencyDashboard"
   ],
   "assignees": [
@@ -27,6 +28,24 @@
         "indirect"
       ],
       "enabled": true
+    },
+    {
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "digest"
+      ],
+      "enabled": false
+    },
+    {
+      "matchManagers": [
+        "github-actions"
+      ],
+      "schedule": [
+        "before 5am on the first day of the month"
+      ],
+      "groupName": "github actions"
     }
   ]
 }

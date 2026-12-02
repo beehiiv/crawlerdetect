@@ -1,7 +1,6 @@
 # crawlerdetect
 
 [![CircleCI](https://circleci.com/gh/x-way/crawlerdetect.svg?style=svg)](https://circleci.com/gh/x-way/crawlerdetect)
-[![Go Report Card](https://goreportcard.com/badge/github.com/x-way/crawlerdetect)](https://goreportcard.com/report/github.com/x-way/crawlerdetect)
 [![PkgGoDev](https://pkg.go.dev/badge/github.com/x-way/crawlerdetect)](https://pkg.go.dev/github.com/x-way/crawlerdetect)
 
 ## About
@@ -25,6 +24,16 @@ func main() {
     }
 }
 ```
+
+## beehiiv fork
+This is beehiiv's fork of [x-way/crawlerdetect](https://github.com/x-way/crawlerdetect), published as `github.com/beehiiv/crawlerdetect`.
+
+| Tag | Contents |
+| --- | --- |
+| `v0.2.28-1` | upstream `v0.2.28` + 6 patterns (`Claude-User`, `GitLab\/`, `GoogleMessages`, `InternetMeasurement`, `Mailpit\/`, `odin\.com`) |
+| `v0.3.0` | upstream `v0.2.33` (already includes those 6 patterns) |
+
+Upstream syncs are tagged with the next minor version.
 
 ## Contributing
 The patterns and testcases are synced from the PHP repo.

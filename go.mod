@@ -1,3 +1,3 @@
-module github.com/x-way/crawlerdetect
+module github.com/beehiiv/crawlerdetect
 
-go 1.24.6
+go 1.26.0

@@ -1,13 +1,12 @@
-version: 2
+version: 2.1
 workflows:
-  version: 2
   build:
     jobs:
       - build
   scheduled:
     triggers:
       - schedule:
-          cron: "1 2 * * 5"
+          cron: "1 2 1 * *"
           filters:
             branches:
               only:
@@ -18,7 +17,7 @@ workflows:
 jobs:
   build:
     docker:
-      - image: cimg/go:1.25
+      - image: cimg/go:1.27
 
     steps:
       - checkout
@@ -31,6 +30,16 @@ jobs:
           command: |
                     go install honnef.co/go/tools/cmd/staticcheck@latest
                     staticcheck -checks all ./...
+      - run:
+          name: govulncheck
+          command: |
+                    go install golang.org/x/vuln/cmd/govulncheck@latest
+                    govulncheck ./...
+      - run:
+          name: gosec
+          command: |
+                    go install github.com/securego/gosec/v2/cmd/gosec@latest
+                    gosec ./...
       - run:
           name: Check gofumpt formatting
           command: |
