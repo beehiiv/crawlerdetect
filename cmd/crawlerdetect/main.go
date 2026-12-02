@@ -7,7 +7,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/x-way/crawlerdetect"
+	"github.com/beehiiv/crawlerdetect"
 )
 
 func main() {
